@@ -1,0 +1,494 @@
+{
+  "name": "Lead Generation Sub",
+  "nodes": [
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "5438f8f0-2d1c-480e-af3b-af87905c5388",
+              "leftValue": "={{ $json.emails[0].value }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1072,
+        0
+      ],
+      "id": "15dcd99b-6354-4a4a-8c87-336de2325323",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C0943SCBKND",
+          "mode": "list",
+          "cachedResultName": "workflow-automation"
+        },
+        "text": "no Email was provided during this run",
+        "otherOptions": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        1072,
+        256
+      ],
+      "id": "b619efad-38b6-4742-a84c-d92c22b137f4",
+      "name": "Send a message",
+      "webhookId": "08e32e16-9b86-43a1-84c5-3510c3024519",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "zoLPVYTcALQYpb09",
+          "name": "Slack account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "draft",
+        "subject": "=You Need To See This",
+        "message": "={{ $json.content.parts[0].text }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        2016,
+        -16
+      ],
+      "id": "1fdc5d1b-f6b0-4e0d-9570-08ebb81f1e65",
+      "name": "Create a draft",
+      "webhookId": "7dc0f6ee-ec83-4951-87c3-f52ee910c2a5",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "y6xJdv2jrZEdHuuW",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "Translated to a sub-workflow for further process.",
+        "height": 544,
+        "width": 1936,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        816,
+        -96
+      ],
+      "typeVersion": 1,
+      "id": "f1c68e23-071d-41ea-883b-19bd4ccdaa45",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "domain": "=google.com",
+        "onlyEmails": false,
+        "limit": 3,
+        "filters": {}
+      },
+      "type": "n8n-nodes-base.hunter",
+      "typeVersion": 1,
+      "position": [
+        864,
+        0
+      ],
+      "id": "a615ac94-e7fd-412d-bd36-bd948196d290",
+      "name": "Hunter",
+      "credentials": {
+        "hunterApi": {
+          "id": "CEWSA1VDBR8Vt9Uf",
+          "name": "Hunter account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-flash",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.5-flash"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=Summarize work context for these profiles: {{ $json['emails'][0]['first_name'] }}\n{{ $json['emails'][0]['position'] }}\n{{ $json['emails'][0]['seniority'] }}\n{{ $json['emails'][0]['department'] }}\nHightlight their role, key skills and relevance to the role at google in 2-3 sentence per profile"
+            }
+          ]
+        },
+        "jsonOutput": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        1296,
+        -16
+      ],
+      "id": "9f5e1db3-b3a4-4541-9af8-e60c483a9ebf",
+      "name": "Work Context",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "ZLdMcV2U88e9arCC",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-flash",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.5-flash"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=Draft a professional cold outreach email for each profile {{ $json['content']['parts'][0]['text'] }} \nMention my name [Precious Theo] I'm visiting your region and interested in their work at Google. Include their name, a specific detail from their industry and a GOPR-compliant opt-out link. Keep it concise and friendly."
+            }
+          ]
+        },
+        "jsonOutput": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        1664,
+        -16
+      ],
+      "id": "6983131d-6428-4d95-9a1f-42a5ab041a27",
+      "name": "Cold Outreach Message",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "ZLdMcV2U88e9arCC",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "0f3fe7c2-d2b2-4941-a92d-f1a06719833e",
+              "name": "=email[0].first_name",
+              "value": "={{ $('Hunter').item.json.emails[0].first_name }}",
+              "type": "string"
+            },
+            {
+              "id": "9906b25c-4996-48bc-a1de-225b31bc2075",
+              "name": "=emails[0].last_name",
+              "value": "={{ $('Hunter').item.json.emails[0].last_name }}",
+              "type": "string"
+            },
+            {
+              "id": "84adde55-acb3-4eb3-83ac-1479a0027e2c",
+              "name": "=emails[0].linkedin",
+              "value": "={{ $('Hunter').item.json.emails[0].linkedin }}",
+              "type": "string"
+            },
+            {
+              "id": "0664e566-7bbe-4041-a16f-f8871c72ad5e",
+              "name": "=emails[0].position_raw",
+              "value": "={{ $('Hunter').item.json.emails[0].position_raw }}",
+              "type": "string"
+            },
+            {
+              "id": "452cbf04-e907-460e-9a48-14f9db192cfb",
+              "name": "=domain",
+              "value": "={{ $('Hunter').item.json.domain }}",
+              "type": "string"
+            },
+            {
+              "id": "31a4db35-6ab6-4d87-8d77-ad6493d1c6df",
+              "name": "=content.parts[0].text",
+              "value": "={{ $('Work Context').item.json.content.parts[0].text }}",
+              "type": "string"
+            },
+            {
+              "id": "a23a5741-bee7-4865-9c3a-71a9a48761ee",
+              "name": "=emails[0].value",
+              "value": "={{ $('Hunter').item.json.emails[0].value }}",
+              "type": "string"
+            },
+            {
+              "id": "94c98b68-092c-464e-84d8-e4c260619960",
+              "name": "content.parts[0].text",
+              "value": "={{ $('Cold Outreach Message').item.json.content.parts[0].text }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2256,
+        -16
+      ],
+      "id": "57c9adb4-daec-4303-b1c0-97b2726c1621",
+      "name": "Edit Fields",
+      "notesInFlow": true,
+      "notes": "All data is set in the right variable for the next set of processes\n"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1GMlFuT41aqOA_DjyVL8buYucQu_IEasELJDD0qbc__M",
+          "mode": "list",
+          "cachedResultName": "AUTOMATION TRACK",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1GMlFuT41aqOA_DjyVL8buYucQu_IEasELJDD0qbc__M/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 698121310,
+          "mode": "list",
+          "cachedResultName": "Leag Gen",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1GMlFuT41aqOA_DjyVL8buYucQu_IEasELJDD0qbc__M/edit#gid=698121310"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "FIRST NAME": "={{ $json.email[0].first_name }}",
+            "LAST NAME": "={{ $json.emails[0].last_name }}",
+            "LINKEDLN": "={{ $json.emails[0].linkedin }}",
+            "POSITION": "={{ $json.emails[0].position_raw }}",
+            "VALUE": "={{ $json.emails[0].value }}",
+            "DOMAIN": "={{ $json.domain }}",
+            "OUTREACH MESSAGE": "={{ $json.content.parts[0].text }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "FIRST NAME",
+              "displayName": "FIRST NAME",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "LAST NAME",
+              "displayName": "LAST NAME",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "LINKEDLN",
+              "displayName": "LINKEDLN",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "POSITION",
+              "displayName": "POSITION",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "VALUE",
+              "displayName": "VALUE",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "DOMAIN",
+              "displayName": "DOMAIN",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "OUTREACH MESSAGE",
+              "displayName": "OUTREACH MESSAGE",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2496,
+        -16
+      ],
+      "id": "1ca77ece-3914-490b-8403-b9da1401654c",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "NK3UY08j5Xy2UIdf",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        656,
+        0
+      ],
+      "id": "88e9d15f-4a55-4cdc-b360-e77a74cd2c99",
+      "name": "When Executed by Another Workflow"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Work Context",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hunter": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Work Context": {
+      "main": [
+        [
+          {
+            "node": "Cold Outreach Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cold Outreach Message": {
+      "main": [
+        [
+          {
+            "node": "Create a draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a draft": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Hunter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "a7ba263f-ca42-4f78-b55f-42621d6f8b5b",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "b4e917e2b0485bb5e738874324a2e45497996fb424ea04a1ed8f98844c50ea5c"
+  },
+  "id": "j35mlQBV4xEXyVYb",
+  "tags": []
+}

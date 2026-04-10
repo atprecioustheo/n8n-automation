@@ -1,0 +1,1770 @@
+{
+  "name": "Automated Cold Email Follow-up System",
+  "nodes": [
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1bUvYRrcxpQKWToeUEt9pdkeFlh2r9UsRk_GtWNv7PaE",
+          "mode": "list",
+          "cachedResultName": "Automated Lead",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1bUvYRrcxpQKWToeUEt9pdkeFlh2r9UsRk_GtWNv7PaE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1bUvYRrcxpQKWToeUEt9pdkeFlh2r9UsRk_GtWNv7PaE/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -16,
+        -144
+      ],
+      "id": "62f3fd03-af60-41ae-9433-ff2ee0ed9cf4",
+      "name": "LOOKUP DATABASE",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "AM0X7EUCNVx1nEzV",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        784,
+        112
+      ],
+      "id": "ef0aa7c1-536f-44cb-b2b9-f419359dcf88",
+      "name": "SEND 2 MAIL AT ONCE"
+    },
+    {
+      "parameters": {
+        "amount": 3
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1440,
+        128
+      ],
+      "id": "73b1e3a5-3280-47fe-8d31-c73faa4edd27",
+      "name": "3 SECS",
+      "webhookId": "ec4e4f0f-8119-4a3e-b523-522b89b71753"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "0e7bd02f-ad10-4cd3-9aad-74bf7af31e53",
+              "leftValue": "={{ $json[\"Reply Status\"] }}",
+              "rightValue": "NO",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        576,
+        112
+      ],
+      "id": "4bf57aee-164d-43ac-8b13-129a7090d479",
+      "name": "IF NO REPLY YET A"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.Email }}",
+        "subject": "=Wait a minute  {{ $json['Name'] }}",
+        "message": "=Hello {{ $json['Name'] }} \n\nI know asking for a call right off the bat is a big ask when your schedule is packed.\n\nInstead, I put together a quick, 3-minute screen recording. It shows exactly where your current homepage is causing friction for your ad traffic, and walks through the dedicated landing page wireframe I built for your business {{$json['Business Name']}}.\n\nMind if I send the link over? You can watch it whenever you have a moment.\n",
+        "options": {
+          "appendAttribution": false,
+          "senderName": "Alice Mandy"
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1008,
+        128
+      ],
+      "id": "097bd080-6e8f-4769-bbd4-0a888d4c6dd5",
+      "name": "FOLLOW-UP 1",
+      "webhookId": "ba25f831-0d38-4754-915e-192d6cd4b937",
+      "retryOnFail": true,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "sz2Nlb5O3gCVDxDO",
+          "name": "Gmail account 2"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "fcd9e462-7e81-435c-b389-97ad15d36275",
+              "leftValue": "={{ $('LOOKUP DATABASE').item.json['Reply Status'] }}",
+              "rightValue": "NO",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        576,
+        384
+      ],
+      "id": "cf6cef31-8293-4aef-92fa-44830fae0062",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "sendTo": "egenixdesign@gmail.com, precioustheou@gmail.com",
+        "subject": "I bring you good tidings",
+        "message": "You have got a reply, kindly check in your Cold Mail Box",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        192,
+        112
+      ],
+      "id": "3403fb42-af3e-43c8-9c7c-71ddbeea0e90",
+      "name": "Send a message",
+      "webhookId": "6869c0be-4c8a-4ebd-b7e2-94f73dc655e1",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "sz2Nlb5O3gCVDxDO",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        784,
+        368
+      ],
+      "id": "9bd1e159-80bd-49d5-87ad-ae9f3145aa0c",
+      "name": "SEND 3 MAIL AT ONCE"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('LOOKUP DATABASE').item.json.Email }}",
+        "subject": "=Quick Idea for {{ $('LOOKUP DATABASE').item.json['Business Name'] }}",
+        "emailType": "text",
+        "message": "=Hi {{ $('LOOKUP DATABASE').item.json.Name }}, \n\nGuess you have been quite busy lately. I dropped something for you. \n\nDo you care to check it out?",
+        "options": {
+          "appendAttribution": false,
+          "senderName": "Alice Mandy"
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1008,
+        384
+      ],
+      "id": "649743ef-c28d-4f84-b8b2-a42960e6512d",
+      "name": "FOLLOW-UP 2",
+      "webhookId": "ba25f831-0d38-4754-915e-192d6cd4b937",
+      "retryOnFail": true,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "sz2Nlb5O3gCVDxDO",
+          "name": "Gmail account 2"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "amount": 4
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1440,
+        384
+      ],
+      "id": "c7a37ff1-53bb-4e4b-afab-35a333f130fe",
+      "name": "5 SECS",
+      "webhookId": "ec4e4f0f-8119-4a3e-b523-522b89b71753"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        784,
+        -160
+      ],
+      "id": "606ae49e-4250-4dbb-a928-d0a1e9cbba4b",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('LOOKUP DATABASE').item.json.Email }}",
+        "subject": "You can be the top in your niche",
+        "emailType": "text",
+        "message": "=Hi {{ $json['Name'] }}, \n\nYour website is probably leaking leads captured from your ads and you're most likely not aware how much loss this is costing your ROI.\nBy sending paid traffic to a general homepage, you’re forcing potential leads to \"choose their own adventure\" through your menus—and most of them choose to leave.\n\nThe average homepage has dozens of distractions (menus, \"about us,\" social links) that dilute your ad's specific message. Statistics show that while a homepage converts at roughly 2-3%, a dedicated landing page often hits 6-10%.\n \nI built an ads-conversion-focused landing page that consistently outperforms standard homepages by stripping away the noise and focusing purely on the 'close' for your business {{$json\n['Business Name']}}.\n\nAre you open to a 5-minutes call this week to see how we can help you achieve this?\n\nBest Regards",
+        "options": {
+          "appendAttribution": false,
+          "senderName": "Alice Mandy"
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1008,
+        -144
+      ],
+      "id": "54a77d2a-7e42-4e00-855c-f62b8dafa7b6",
+      "name": "FIRST MESSAGE",
+      "webhookId": "f370e5b9-8b45-452e-95b4-71254a3d5e0b",
+      "retryOnFail": true,
+      "notesInFlow": false,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "sz2Nlb5O3gCVDxDO",
+          "name": "Gmail account 2"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1440,
+        -144
+      ],
+      "id": "66efe46e-f60b-42a7-97eb-b471faee36d8",
+      "name": "5 SECS1",
+      "webhookId": "c6348e51-6b40-48ba-b291-5479360d6f43"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1bUvYRrcxpQKWToeUEt9pdkeFlh2r9UsRk_GtWNv7PaE",
+          "mode": "list",
+          "cachedResultName": "Automated Lead",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1bUvYRrcxpQKWToeUEt9pdkeFlh2r9UsRk_GtWNv7PaE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1bUvYRrcxpQKWToeUEt9pdkeFlh2r9UsRk_GtWNv7PaE/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $('FIRST MESSAGE NOT SENT').item.json.row_number }}",
+            "Thread ID": "={{ $('FIRST MESSAGE').item.json.threadId }}",
+            "First Email Sent": "TRUE",
+            "Latest Sent Date": "={{ $('Edit Fields').item.json.sent_datetime }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Business Name",
+              "displayName": "Business Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Website",
+              "displayName": "Website",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "First Email Sent",
+              "displayName": "First Email Sent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Follow Up 1",
+              "displayName": "Follow Up 1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Follow Up 2",
+              "displayName": "Follow Up 2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Reply Status",
+              "displayName": "Reply Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Thread ID",
+              "displayName": "Thread ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Latest Sent Date",
+              "displayName": "Latest Sent Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1680,
+        -176
+      ],
+      "id": "23f2bfd6-97c4-43e2-9e5f-0af2a358def8",
+      "name": "UPDATE FIRST EMAIL SENT",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "AM0X7EUCNVx1nEzV",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1bUvYRrcxpQKWToeUEt9pdkeFlh2r9UsRk_GtWNv7PaE",
+          "mode": "list",
+          "cachedResultName": "Automated Lead",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1bUvYRrcxpQKWToeUEt9pdkeFlh2r9UsRk_GtWNv7PaE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1bUvYRrcxpQKWToeUEt9pdkeFlh2r9UsRk_GtWNv7PaE/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $('IF NO REPLY YET A').item.json.row_number }}",
+            "Thread ID": "={{ $('IF NO REPLY YET A').item.json['Thread ID'] }}",
+            "Follow Up 1": "TRUE",
+            "Latest Sent Date": "={{ $json.sent_datetime }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Business Name",
+              "displayName": "Business Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Website",
+              "displayName": "Website",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "First Email Sent",
+              "displayName": "First Email Sent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Follow Up 1",
+              "displayName": "Follow Up 1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Follow Up 2",
+              "displayName": "Follow Up 2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Reply Status",
+              "displayName": "Reply Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Thread ID",
+              "displayName": "Thread ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Latest Sent Date",
+              "displayName": "Latest Sent Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1680,
+        96
+      ],
+      "id": "b38c0d1c-cad5-453b-a154-0ff8a2ff7b8b",
+      "name": "FOLLOW-UP 1 SENT",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "AM0X7EUCNVx1nEzV",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1bUvYRrcxpQKWToeUEt9pdkeFlh2r9UsRk_GtWNv7PaE",
+          "mode": "list",
+          "cachedResultName": "Automated Lead",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1bUvYRrcxpQKWToeUEt9pdkeFlh2r9UsRk_GtWNv7PaE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1bUvYRrcxpQKWToeUEt9pdkeFlh2r9UsRk_GtWNv7PaE/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $('If').item.json.row_number }}",
+            "Thread ID": "={{ $('If').item.json['Thread ID'] }}",
+            "Follow Up 2": "TRUE",
+            "Latest Sent Date": "={{ $json.sent_datetime }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Business Name",
+              "displayName": "Business Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Website",
+              "displayName": "Website",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "First Email Sent",
+              "displayName": "First Email Sent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Follow Up 1",
+              "displayName": "Follow Up 1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Follow Up 2",
+              "displayName": "Follow Up 2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Reply Status",
+              "displayName": "Reply Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Thread ID",
+              "displayName": "Thread ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Latest Sent Date",
+              "displayName": "Latest Sent Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1680,
+        352
+      ],
+      "id": "9adeaec2-d0bf-4196-ae02-93a7904ddac6",
+      "name": "FOLLOW-UP 2 SENT",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "AM0X7EUCNVx1nEzV",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "b500f4c7-cf3c-4943-a71f-84f1d07f9a6c",
+              "leftValue": "={{ $json['First Email Sent'] }}",
+              "rightValue": false,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        192,
+        -144
+      ],
+      "id": "11fc3db5-4e71-4fae-bb22-76cdf148ca09",
+      "name": "FIRST MESSAGE NOT SENT"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={\n \"sent_datetime\":\"{{$now.toFormat(\"yyyy-MM-dd HH:mm:ss\")}}\"\n}\n\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1216,
+        -144
+      ],
+      "id": "8de9e122-5015-4ea1-9059-c9c00cabe802",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={\n \"sent_datetime\":\"{{$now.toFormat(\"yyyy-MM-dd HH:mm:ss\")}}\"\n}\n\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1216,
+        128
+      ],
+      "id": "1e8b40ae-6049-4a45-979c-b4931fde35f8",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={\n \"sent_datetime\":\"{{$now.toFormat(\"yyyy-MM-dd HH:mm:ss\")}}\"\n}\n\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1216,
+        384
+      ],
+      "id": "f53054ae-01a3-4618-a415-e706c8c8e8ce",
+      "name": "Edit Fields2"
+    },
+    {
+      "parameters": {
+        "amount": 3,
+        "unit": "days"
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1920,
+        96
+      ],
+      "id": "a658c35a-5bbb-45a2-a697-d10f7b231968",
+      "name": "3 DAYS",
+      "webhookId": "b1abe201-2580-4b06-b15a-e9d1ae86f2ac"
+    },
+    {
+      "parameters": {
+        "content": "Database Input \nLook-up Google sheet",
+        "height": 816,
+        "width": 832
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -320,
+        -208
+      ],
+      "id": "eea71e48-cacd-4376-8198-491f78995ed2",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "First Message\n",
+        "height": 256,
+        "width": 1616,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        512,
+        -208
+      ],
+      "id": "f71e87af-e9b7-49a9-bb13-730e25d72a82",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "Follow-Ups",
+        "height": 560,
+        "width": 1616
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        512,
+        48
+      ],
+      "id": "a7e0a29f-9546-42b2-8c91-cde20e1ac090",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "Database Update",
+        "height": 816,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1616,
+        -208
+      ],
+      "id": "67ff51a3-bec9-49c4-82dd-07534e987fe4",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "Database Update",
+        "height": 816,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        928,
+        -208
+      ],
+      "id": "c57fc30e-a09c-4405-b186-ba6a9e2ddbc8",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                3,
+                5
+              ],
+              "triggerAtHour": 14
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -224,
+        -144
+      ],
+      "id": "dfe39f3c-8a62-40bd-9336-34a3d1818dd5",
+      "name": "2pm Weds & Fri"
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "filters": {
+          "sender": "mailer-daemon@googlemail.com"
+        }
+      },
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        160,
+        672
+      ],
+      "id": "1ea49aa0-caf9-4a82-8d30-29ff11fb06f8",
+      "name": "Gmail Trigger",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "sz2Nlb5O3gCVDxDO",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "b370938d-819d-40de-8f6d-0974c4b3015c",
+              "leftValue": "={{ $json.From }}",
+              "rightValue": "=Mail Delivery Subsystem <mailer-daemon@googlemail.com>",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        368,
+        672
+      ],
+      "id": "9efa32da-a9db-4d59-8504-1b44b1985eda",
+      "name": "Filter"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1bUvYRrcxpQKWToeUEt9pdkeFlh2r9UsRk_GtWNv7PaE",
+          "mode": "list",
+          "cachedResultName": "Automated Lead",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1bUvYRrcxpQKWToeUEt9pdkeFlh2r9UsRk_GtWNv7PaE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1bUvYRrcxpQKWToeUEt9pdkeFlh2r9UsRk_GtWNv7PaE/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Thread ID",
+              "lookupValue": "={{ $json.threadId }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        576,
+        672
+      ],
+      "id": "78f4fd0b-9800-460c-844e-de869ba54b43",
+      "name": "Get row(s) in sheet",
+      "alwaysOutputData": false,
+      "notesInFlow": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "AM0X7EUCNVx1nEzV",
+          "name": "Google Sheets account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "delete",
+        "documentId": {
+          "__rl": true,
+          "value": "1bUvYRrcxpQKWToeUEt9pdkeFlh2r9UsRk_GtWNv7PaE",
+          "mode": "list",
+          "cachedResultName": "Automated Lead",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1bUvYRrcxpQKWToeUEt9pdkeFlh2r9UsRk_GtWNv7PaE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1bUvYRrcxpQKWToeUEt9pdkeFlh2r9UsRk_GtWNv7PaE/edit#gid=0"
+        },
+        "startIndex": "={{ $json.row_number }}",
+        "numberToDelete": "={{ 25 }}"
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        784,
+        672
+      ],
+      "id": "8abf8406-43f4-450f-807d-10a7b350f7d6",
+      "name": "Delete rows or columns from sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "AM0X7EUCNVx1nEzV",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        1264,
+        672
+      ],
+      "id": "ca8dcd57-c64e-4caa-89eb-5a91b7bd83f2",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1bUvYRrcxpQKWToeUEt9pdkeFlh2r9UsRk_GtWNv7PaE",
+          "mode": "list",
+          "cachedResultName": "Automated Lead",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1bUvYRrcxpQKWToeUEt9pdkeFlh2r9UsRk_GtWNv7PaE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1bUvYRrcxpQKWToeUEt9pdkeFlh2r9UsRk_GtWNv7PaE/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Email",
+              "lookupValue": "="
+            }
+          ]
+        },
+        "combineFilters": "OR",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1472,
+        672
+      ],
+      "id": "bbc13d9f-8f3f-436a-8e75-53e7bcf377b1",
+      "name": "Get row(s) in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "AM0X7EUCNVx1nEzV",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "delete",
+        "documentId": {
+          "__rl": true,
+          "value": "1bUvYRrcxpQKWToeUEt9pdkeFlh2r9UsRk_GtWNv7PaE",
+          "mode": "list",
+          "cachedResultName": "Automated Lead",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1bUvYRrcxpQKWToeUEt9pdkeFlh2r9UsRk_GtWNv7PaE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1bUvYRrcxpQKWToeUEt9pdkeFlh2r9UsRk_GtWNv7PaE/edit#gid=0"
+        },
+        "startIndex": "={{ $json.row_number }}",
+        "numberToDelete": "={{ 25 }}"
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1680,
+        672
+      ],
+      "id": "f295774e-fed3-4d58-9cf9-adabd6a0cf28",
+      "name": "Delete rows or columns from sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "AM0X7EUCNVx1nEzV",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "precioustheou@gmail.com",
+        "subject": "About Your Leads",
+        "message": "I have deleted the row without incorrect gmail",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1888,
+        672
+      ],
+      "id": "3209ebe9-9193-4e5b-8469-9a0e5074b379",
+      "name": "Send a message1",
+      "webhookId": "6a5b7633-ed39-473c-bbf5-5416f3bec83c",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "sz2Nlb5O3gCVDxDO",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        176,
+        896
+      ],
+      "id": "418edb27-c872-4915-b3a7-9a3aa87c923f",
+      "name": "Schedule Trigger1"
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "filters": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        384,
+        896
+      ],
+      "id": "cc20a8c2-36e5-499b-a46f-eafe9685d5ea",
+      "name": "Get many messages",
+      "webhookId": "ea29527b-b86d-4515-a267-7f5fb281ba15",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "sz2Nlb5O3gCVDxDO",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "6eff1ea2-1aaf-4703-bbff-9b741f4691b7",
+              "leftValue": "={{ $json.From }}",
+              "rightValue": "=Mail Delivery Subsystem <mailer-daemon@googlemail.com>",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        592,
+        896
+      ],
+      "id": "1a1c060a-3089-4164-9ee2-6eb3fadca0cd",
+      "name": "Filter1"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1bUvYRrcxpQKWToeUEt9pdkeFlh2r9UsRk_GtWNv7PaE",
+          "mode": "list",
+          "cachedResultName": "Automated Lead",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1bUvYRrcxpQKWToeUEt9pdkeFlh2r9UsRk_GtWNv7PaE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1bUvYRrcxpQKWToeUEt9pdkeFlh2r9UsRk_GtWNv7PaE/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Thread ID",
+              "lookupValue": "={{ $json.threadId }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        800,
+        1056
+      ],
+      "id": "d85b1648-b50f-48d3-ad9b-defedecf7b3b",
+      "name": "Get row(s) in sheet2",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "AM0X7EUCNVx1nEzV",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "delete",
+        "documentId": {
+          "__rl": true,
+          "value": "1bUvYRrcxpQKWToeUEt9pdkeFlh2r9UsRk_GtWNv7PaE",
+          "mode": "list",
+          "cachedResultName": "Automated Lead",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1bUvYRrcxpQKWToeUEt9pdkeFlh2r9UsRk_GtWNv7PaE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1bUvYRrcxpQKWToeUEt9pdkeFlh2r9UsRk_GtWNv7PaE/edit#gid=0"
+        },
+        "startIndex": "={{ $json.row_number }}",
+        "numberToDelete": 25
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1008,
+        1056
+      ],
+      "id": "dc08ef2a-9cc3-4a74-9302-aeb1f0a562e4",
+      "name": "Delete rows or columns from sheet2",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "AM0X7EUCNVx1nEzV",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "delete",
+        "messageId": "={{ $json.id }}"
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        800,
+        896
+      ],
+      "id": "6a060347-6871-47a0-a9ec-f54ae6b9c472",
+      "name": "Delete a message",
+      "webhookId": "d5ec39b5-a444-41d7-a52d-537c384dbaef",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "sz2Nlb5O3gCVDxDO",
+          "name": "Gmail account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "LOOKUP DATABASE": {
+      "main": [
+        [
+          {
+            "node": "FIRST MESSAGE NOT SENT",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SEND 2 MAIL AT ONCE": {
+      "main": [
+        [
+          {
+            "node": "FOLLOW-UP 1 SENT",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "FOLLOW-UP 1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3 SECS": {
+      "main": [
+        [
+          {
+            "node": "SEND 2 MAIL AT ONCE",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF NO REPLY YET A": {
+      "main": [
+        [
+          {
+            "node": "SEND 2 MAIL AT ONCE",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FOLLOW-UP 1": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "SEND 3 MAIL AT ONCE",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SEND 3 MAIL AT ONCE": {
+      "main": [
+        [
+          {
+            "node": "FOLLOW-UP 2 SENT",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "FOLLOW-UP 2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FOLLOW-UP 2": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "5 SECS": {
+      "main": [
+        [
+          {
+            "node": "SEND 3 MAIL AT ONCE",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "UPDATE FIRST EMAIL SENT",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "FIRST MESSAGE",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FIRST MESSAGE": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "5 SECS1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "UPDATE FIRST EMAIL SENT": {
+      "main": [
+        []
+      ]
+    },
+    "FOLLOW-UP 1 SENT": {
+      "main": [
+        [
+          {
+            "node": "3 DAYS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FOLLOW-UP 2 SENT": {
+      "main": [
+        []
+      ]
+    },
+    "FIRST MESSAGE NOT SENT": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "IF NO REPLY YET A",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "5 SECS1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "3 SECS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields2": {
+      "main": [
+        [
+          {
+            "node": "5 SECS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3 DAYS": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2pm Weds & Fri": {
+      "main": [
+        [
+          {
+            "node": "LOOKUP DATABASE",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail Trigger": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Delete rows or columns from sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Delete rows or columns from sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete rows or columns from sheet1": {
+      "main": [
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete rows or columns from sheet": {
+      "main": [
+        []
+      ]
+    },
+    "Schedule Trigger1": {
+      "main": [
+        [
+          {
+            "node": "Get many messages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get many messages": {
+      "main": [
+        [
+          {
+            "node": "Filter1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter1": {
+      "main": [
+        [
+          {
+            "node": "Delete a message",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get row(s) in sheet2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet2": {
+      "main": [
+        [
+          {
+            "node": "Delete rows or columns from sheet2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "a3898176-8af8-4f6f-a895-7e3038528675",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f34687660df065cd57a89e735cf052bd2dd6b11a37c188b31ac4b834acb7e7ce"
+  },
+  "id": "Yqt0t350CnbzB523",
+  "tags": []
+}

@@ -1,0 +1,1808 @@
+{
+  "name": "Cold Email Follow-up System (Generated Leads)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "6ec55716-076c-4c24-ac5d-d1f208df61c4",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -1872,
+        -832
+      ],
+      "id": "f2e661ef-6f94-4b1e-9960-a01ee427f366",
+      "name": "Webhook",
+      "webhookId": "6ec55716-076c-4c24-ac5d-d1f208df61c4"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "32d19549-1d77-4232-bfa6-85d16bb49e59",
+              "name": "body.pretty",
+              "value": "={{ $json.body.pretty }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "dotNotation": true
+        }
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1680,
+        -832
+      ],
+      "id": "918bfbe8-b33b-4ff7-b6a6-7ae2e1914204",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Loop over input items and add a new field called 'myNewField' to the JSON of each one\nfor (const item of $input.all()) {\n  item.json.pretty = 1;\n}\n\nreturn $input.all();"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1456,
+        -832
+      ],
+      "id": "4a581d33-2b57-4390-8fae-0ba1f4ddfeb5",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1bUvYRrcxpQKWToeUEt9pdkeFlh2r9UsRk_GtWNv7PaE",
+          "mode": "list",
+          "cachedResultName": "Automated Lead",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1bUvYRrcxpQKWToeUEt9pdkeFlh2r9UsRk_GtWNv7PaE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1bUvYRrcxpQKWToeUEt9pdkeFlh2r9UsRk_GtWNv7PaE/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -1680,
+        -1152
+      ],
+      "id": "70b10892-e3cb-4d52-965c-b7bd76c2b61e",
+      "name": "LOOKUP DATABASE",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "vmgD1xn3c8y1WPtm",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -944,
+        -1376
+      ],
+      "id": "6e8b0646-f69e-4c4e-ba62-8a6a86ce65f5",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.Email }}",
+        "subject": "={{ $json['Business Name'] }} is paying for clicks that can't convert",
+        "emailType": "text",
+        "message": "=Hi {{ $json.Name }} at {{ $json['Business Name'] }},\n\nI was looking at {{ $json['Business Name'] }}'s Google Ads, your ad is showing up well. Competitive placement, strong offer.\n\nBut the page it lands on is your homepage.\n\nThat's the single most expensive mistake in MedSpa advertising. A person who just searched \"MedSpa near me\" and clicked your ad is ready to book right now. When they land on a general homepage with 12 services, a navigation menu, and no clear next step, most leave in under 10 seconds. They go back to Google. And they book with someone else.\n\nIndustry data is consistent on this: sending paid traffic to a homepage instead of a dedicated landing page is how MedSpas waste the majority of their ad budget. At {{ $json['Business Name'] }}'s spend level, even at $2,000–$3,000/month on ads,..that's $1,200–$2,500 every single month in clicks that your current website is quietly turning into lost appointments.\n\nThe fix is a conversion-optimized landing page built specifically for each service you're running ads for with one offer, one CTA, and no distractions.\n\nI build these for MedSpas. A well-built page targeting a service can realistically move conversion from 1–2% up to 5–8% without changing your ad spend by a dollar.\n\nI'll do a free Website Audit for {{ $json['Business Name'] }} that shows you exactly where your current site is losing patients from your existing ad traffic and what a purpose-built landing page would be worth in recovered bookings.\n\nTakes 20 minutes. No pitch, no obligation.\n\nWould that be worth your time this week?\n\nBest Regards\nTheo",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -720,
+        -1360
+      ],
+      "id": "715721dd-7eb2-4aae-b08f-9ecdaa7ba848",
+      "name": "FIRST MESSAGE",
+      "webhookId": "f370e5b9-8b45-452e-95b4-71254a3d5e0b",
+      "retryOnFail": true,
+      "notesInFlow": false,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "f7KeQSrTQdEyYHTS",
+          "name": "Precious Theo"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "Database Input \nLook-up Google sheet",
+        "height": 384,
+        "width": 912
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1984,
+        -1280
+      ],
+      "id": "aef9b075-67e5-4e94-9ac5-e8ad5dd856c0",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                3,
+                5
+              ],
+              "triggerAtHour": 23,
+              "triggerAtMinute": 35
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -1888,
+        -1152
+      ],
+      "id": "eeeb0737-cb50-4e17-9959-0e894d51cebe",
+      "name": "2pm Weds & Fri"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={\n \"sent_datetime\":\"{{$now.toFormat(\"yyyy-MM-dd HH:mm:ss\")}}\"\n\"threadId\": \"{{ $json.threadId }}\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -512,
+        -1360
+      ],
+      "id": "932b7423-4d3c-4a67-9b62-c4a0f26362c7",
+      "name": "Edit Fields3"
+    },
+    {
+      "parameters": {
+        "content": "## Outreach \n\n",
+        "height": 736,
+        "width": 1424,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1040,
+        -1424
+      ],
+      "id": "0da2ce7d-b5c9-434f-9729-0d7f1dde3c6e",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "7d0d4953-4d7c-45ed-97b8-b66bd0f2227f",
+              "leftValue": "={{ $json['First Email Sent'] }}",
+              "rightValue": "NO",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        -1472,
+        -1152
+      ],
+      "id": "24c5666f-41b0-433d-a2e7-41545a672c9a",
+      "name": "Filter"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.Problem }}",
+                    "rightValue": "Web redesign",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "556dbb0b-7476-441b-88af-53e19648a5ad"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Web redesign"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "b3b6cc4e-d817-4df1-bfcf-5293a35d4796",
+                    "leftValue": "={{ $json.Problem }}",
+                    "rightValue": "Landing page",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Landing page"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "25d21594-61f1-4292-a690-e71502e9cef4",
+                    "leftValue": "={{ $json.Problem }}",
+                    "rightValue": "Automation",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Automation"
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        -1264,
+        -1168
+      ],
+      "id": "fa9b5fb6-dd8a-4ce3-a88a-b85e2c82b774",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "app8PC3FHZuk9UVju",
+          "mode": "list",
+          "cachedResultName": "Revamp Webz Database",
+          "cachedResultUrl": "https://airtable.com/app8PC3FHZuk9UVju"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbloeUxBFSgElmzbb",
+          "mode": "list",
+          "cachedResultName": "Generated List",
+          "cachedResultUrl": "https://airtable.com/app8PC3FHZuk9UVju/tbloeUxBFSgElmzbb"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Company Name": "={{ $('Loop Over Items').item.json[\"Business Name\"] }}",
+            "Primary Email": "={{ $('Loop Over Items').item.json.Email }}",
+            "Website": "={{ $('Loop Over Items').item.json.Website }}",
+            "Row Number": "={{ $('Loop Over Items').item.json.row_number }}",
+            "Problem": "={{ $('Loop Over Items').item.json.Problem }}",
+            "Industry": "={{ $('Loop Over Items').item.json.Industry }}",
+            "First Email Sent": "YES",
+            "Sales Rep": "Precious Theo",
+            "Thread ID": "={{ $json.threadId }}",
+            "Lastest Sent Date": "={{ $json.sent_datetime }}",
+            "Status": "Potential",
+            "Name": "={{ $('Loop Over Items').item.json.Name }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Title",
+              "displayName": "Title",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Company Name",
+              "displayName": "Company Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Primary Email",
+              "displayName": "Primary Email",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Problem",
+              "displayName": "Problem",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Website",
+              "displayName": "Website",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Industry",
+              "displayName": "Industry",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "First Email Sent",
+              "displayName": "First Email Sent",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "YES",
+                  "value": "YES"
+                },
+                {
+                  "name": "NO",
+                  "value": "NO"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Follow Up 1",
+              "displayName": "Follow Up 1",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "YES",
+                  "value": "YES"
+                },
+                {
+                  "name": "NO",
+                  "value": "NO"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Follow Up 2",
+              "displayName": "Follow Up 2",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "YES",
+                  "value": "YES"
+                },
+                {
+                  "name": "NO",
+                  "value": "NO"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Reply Status",
+              "displayName": "Reply Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "YES",
+                  "value": "YES"
+                },
+                {
+                  "name": "NO",
+                  "value": "NO"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Sales Rep",
+              "displayName": "Sales Rep",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Alice Mandy",
+                  "value": "Alice Mandy"
+                },
+                {
+                  "name": "The Growth Partner",
+                  "value": "The Growth Partner"
+                },
+                {
+                  "name": "Ema Growth",
+                  "value": "Ema Growth"
+                },
+                {
+                  "name": "Theo Growth",
+                  "value": "Theo Growth"
+                },
+                {
+                  "name": "Precious Theo",
+                  "value": "Precious Theo"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Thread ID",
+              "displayName": "Thread ID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Lastest Sent Date",
+              "displayName": "Lastest Sent Date",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Row Number",
+              "displayName": "Row Number",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Assignee",
+              "displayName": "Assignee",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Potential",
+                  "value": "Potential"
+                },
+                {
+                  "name": "In progress",
+                  "value": "In progress"
+                },
+                {
+                  "name": "On-boarding",
+                  "value": "On-boarding"
+                },
+                {
+                  "name": "Funded",
+                  "value": "Funded"
+                },
+                {
+                  "name": "Responded",
+                  "value": "Responded"
+                },
+                {
+                  "name": "Follow-Up",
+                  "value": "Follow-Up"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Record ID",
+              "displayName": "Record ID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        -304,
+        -1360
+      ],
+      "id": "a6e64cfa-1202-44ec-bae2-518b7c8e9787",
+      "name": "Create a record",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "64iIjD5wzfVWHfCI",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "amount": 4
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        -80,
+        -1360
+      ],
+      "id": "3ffb834b-f826-415e-981a-d46adb9d9913",
+      "name": "4 SECS",
+      "webhookId": "c6348e51-6b40-48ba-b291-5479360d6f43"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        176,
+        -1392
+      ],
+      "id": "bf356a24-caba-4903-a052-c4e02c9c13e4",
+      "name": "No Operation, do nothing"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -944,
+        -1152
+      ],
+      "id": "8b04221d-e605-4363-8793-c388fff71077",
+      "name": "Loop Over Items1"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.Email }}",
+        "subject": "=Your {{ $json['Business Name'] }} website is great: your ads don't know it yet",
+        "emailType": "text",
+        "message": "=Hi {{ $json.Name }} at {{ $json['Business Name'] }},\n\nI spent some time on {{ $json['Business Name'] }}'s website genuinely impressive. The design, the before/after photography, the provider bios, it reads like a clinic that takes its reputation seriously.\n\nWhich is exactly why I want to flag something.\n\nI checked where your service ad sends traffic. It goes to homepage.\n\nThat's a mismatch your patients can feel, even if they can't name it. They searched for \"MedPS.\" They clicked an ad about Botox. They land on a page about everything and their brain says: \"Is this the right place?\" That half-second of doubt is enough to lose them.\n\nYour website is doing its job beautifully. The ad destination isn't doing its job at all.\n\nA dedicated landing page for that campaign one that mirrors the ad's promise, shows Botox-specific before/afters, leads with a single CTA, and removes the navigation menu would do two things at once:\n\n→ Increase your conversion rate on that campaign by 2–4x\n→ Improve your Google Ads Quality Score, which lowers your cost-per-click\n\nI build these for MedSpas and I'm offering a free Website + Ad Destination Audit for {{ $json['Business Name'] }}; a 20-minute call where I walk you through exactly what the mismatch is costing you and what fixing it would realistically be worth per month.\n\nNo obligation. Just a clear number.\n\nWorth 20 minutes this week?\n\nBest Regards\nPrecious Theo",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -720,
+        -1136
+      ],
+      "id": "df76b112-d879-444e-83b0-7f787bc5a028",
+      "name": "FIRST MESSAGE1",
+      "webhookId": "f370e5b9-8b45-452e-95b4-71254a3d5e0b",
+      "retryOnFail": true,
+      "notesInFlow": false,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "f7KeQSrTQdEyYHTS",
+          "name": "Precious Theo"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={\n \"sent_datetime\":\"{{$now.toFormat(\"yyyy-MM-dd HH:mm:ss\")}}\"\n\"threadId\": \"{{ $json.threadId }}\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -512,
+        -1136
+      ],
+      "id": "3c7d44ff-612b-4cc7-8ef7-9252458559b9",
+      "name": "Edit Fields12"
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "app8PC3FHZuk9UVju",
+          "mode": "list",
+          "cachedResultName": "Revamp Webz Database",
+          "cachedResultUrl": "https://airtable.com/app8PC3FHZuk9UVju"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbloeUxBFSgElmzbb",
+          "mode": "list",
+          "cachedResultName": "Generated List",
+          "cachedResultUrl": "https://airtable.com/app8PC3FHZuk9UVju/tbloeUxBFSgElmzbb"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Company Name": "={{ $('Loop Over Items1').item.json[\"Business Name\"] }}",
+            "Primary Email": "={{ $('Loop Over Items1').item.json.Email }}",
+            "Website": "={{ $('Loop Over Items1').item.json.Website }}",
+            "Row Number": "={{ $('Loop Over Items1').item.json.row_number }}",
+            "Problem": "={{ $('Loop Over Items1').item.json.Problem }}",
+            "Industry": "={{ $('Loop Over Items1').item.json.Industry }}",
+            "First Email Sent": "YES",
+            "Sales Rep": "Precious Theo",
+            "Thread ID": "={{ $json.threadId }}",
+            "Lastest Sent Date": "={{ $json.sent_datetime }}",
+            "Status": "Potential",
+            "Name": "={{ $('Loop Over Items1').item.json.Name }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Title",
+              "displayName": "Title",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Company Name",
+              "displayName": "Company Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Primary Email",
+              "displayName": "Primary Email",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Problem",
+              "displayName": "Problem",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Website",
+              "displayName": "Website",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Industry",
+              "displayName": "Industry",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "First Email Sent",
+              "displayName": "First Email Sent",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "YES",
+                  "value": "YES"
+                },
+                {
+                  "name": "NO",
+                  "value": "NO"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Follow Up 1",
+              "displayName": "Follow Up 1",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "YES",
+                  "value": "YES"
+                },
+                {
+                  "name": "NO",
+                  "value": "NO"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Follow Up 2",
+              "displayName": "Follow Up 2",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "YES",
+                  "value": "YES"
+                },
+                {
+                  "name": "NO",
+                  "value": "NO"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Reply Status",
+              "displayName": "Reply Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "YES",
+                  "value": "YES"
+                },
+                {
+                  "name": "NO",
+                  "value": "NO"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Sales Rep",
+              "displayName": "Sales Rep",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Alice Mandy",
+                  "value": "Alice Mandy"
+                },
+                {
+                  "name": "The Growth Partner",
+                  "value": "The Growth Partner"
+                },
+                {
+                  "name": "Ema Growth",
+                  "value": "Ema Growth"
+                },
+                {
+                  "name": "Theo Growth",
+                  "value": "Theo Growth"
+                },
+                {
+                  "name": "Precious Theo",
+                  "value": "Precious Theo"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Thread ID",
+              "displayName": "Thread ID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Lastest Sent Date",
+              "displayName": "Lastest Sent Date",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Row Number",
+              "displayName": "Row Number",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Assignee",
+              "displayName": "Assignee",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Potential",
+                  "value": "Potential"
+                },
+                {
+                  "name": "In progress",
+                  "value": "In progress"
+                },
+                {
+                  "name": "On-boarding",
+                  "value": "On-boarding"
+                },
+                {
+                  "name": "Funded",
+                  "value": "Funded"
+                },
+                {
+                  "name": "Responded",
+                  "value": "Responded"
+                },
+                {
+                  "name": "Follow-Up",
+                  "value": "Follow-Up"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Record ID",
+              "displayName": "Record ID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        -304,
+        -1136
+      ],
+      "id": "c256f3cf-fcc8-4b6d-98a0-affbeb2d49e9",
+      "name": "Create a record1",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "64iIjD5wzfVWHfCI",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "amount": 4
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        -80,
+        -1136
+      ],
+      "id": "a063a22e-49b8-49f0-b25b-e3dc88e6c20c",
+      "name": "4 SECS1",
+      "webhookId": "c6348e51-6b40-48ba-b291-5479360d6f43"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        176,
+        -1168
+      ],
+      "id": "b90dc9f4-afe4-4e2d-82da-21ea56c0f372",
+      "name": "No Operation, do nothing1"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -944,
+        -928
+      ],
+      "id": "890c3838-fea6-4387-8104-1c9ff62fd3fe",
+      "name": "Loop Over Items2"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={\n \"sent_datetime\":\"{{$now.toFormat(\"yyyy-MM-dd HH:mm:ss\")}}\"\n\"threadId\": \"{{ $json.threadId }}\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -512,
+        -912
+      ],
+      "id": "2e96ff02-28b2-4d9e-a07f-73ec696cdf67",
+      "name": "Edit Fields13"
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "app8PC3FHZuk9UVju",
+          "mode": "list",
+          "cachedResultName": "Revamp Webz Database",
+          "cachedResultUrl": "https://airtable.com/app8PC3FHZuk9UVju"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbloeUxBFSgElmzbb",
+          "mode": "list",
+          "cachedResultName": "Generated List",
+          "cachedResultUrl": "https://airtable.com/app8PC3FHZuk9UVju/tbloeUxBFSgElmzbb"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Company Name": "={{ $('Loop Over Items2').item.json[\"Business Name\"] }}",
+            "Primary Email": "={{ $('Loop Over Items2').item.json.Email }}",
+            "Website": "={{ $('Loop Over Items2').item.json.Website }}",
+            "Row Number": "={{ $('Loop Over Items2').item.json.row_number }}",
+            "Problem": "={{ $('Loop Over Items2').item.json.Problem }}",
+            "Industry": "={{ $('Loop Over Items2').item.json.Industry }}",
+            "First Email Sent": "YES",
+            "Sales Rep": "Precious Theo",
+            "Thread ID": "={{ $json.threadId }}",
+            "Lastest Sent Date": "={{ $json.sent_datetime }}",
+            "Status": "Potential",
+            "Name": "={{ $('Loop Over Items2').item.json.Name }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Title",
+              "displayName": "Title",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Company Name",
+              "displayName": "Company Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Primary Email",
+              "displayName": "Primary Email",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Problem",
+              "displayName": "Problem",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Website",
+              "displayName": "Website",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Industry",
+              "displayName": "Industry",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "First Email Sent",
+              "displayName": "First Email Sent",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "YES",
+                  "value": "YES"
+                },
+                {
+                  "name": "NO",
+                  "value": "NO"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Follow Up 1",
+              "displayName": "Follow Up 1",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "YES",
+                  "value": "YES"
+                },
+                {
+                  "name": "NO",
+                  "value": "NO"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Follow Up 2",
+              "displayName": "Follow Up 2",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "YES",
+                  "value": "YES"
+                },
+                {
+                  "name": "NO",
+                  "value": "NO"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Reply Status",
+              "displayName": "Reply Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "YES",
+                  "value": "YES"
+                },
+                {
+                  "name": "NO",
+                  "value": "NO"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Sales Rep",
+              "displayName": "Sales Rep",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Alice Mandy",
+                  "value": "Alice Mandy"
+                },
+                {
+                  "name": "The Growth Partner",
+                  "value": "The Growth Partner"
+                },
+                {
+                  "name": "Ema Growth",
+                  "value": "Ema Growth"
+                },
+                {
+                  "name": "Theo Growth",
+                  "value": "Theo Growth"
+                },
+                {
+                  "name": "Precious Theo",
+                  "value": "Precious Theo"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Thread ID",
+              "displayName": "Thread ID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Lastest Sent Date",
+              "displayName": "Lastest Sent Date",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Row Number",
+              "displayName": "Row Number",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Assignee",
+              "displayName": "Assignee",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Potential",
+                  "value": "Potential"
+                },
+                {
+                  "name": "In progress",
+                  "value": "In progress"
+                },
+                {
+                  "name": "On-boarding",
+                  "value": "On-boarding"
+                },
+                {
+                  "name": "Funded",
+                  "value": "Funded"
+                },
+                {
+                  "name": "Responded",
+                  "value": "Responded"
+                },
+                {
+                  "name": "Follow-Up",
+                  "value": "Follow-Up"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Record ID",
+              "displayName": "Record ID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        -304,
+        -912
+      ],
+      "id": "f3a644a5-803d-4e60-8eff-58275e9df4a7",
+      "name": "Create a record2",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "64iIjD5wzfVWHfCI",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "amount": 4
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        -80,
+        -912
+      ],
+      "id": "81c4355e-2776-4365-948f-447c2e9d4a38",
+      "name": "4 SECS2",
+      "webhookId": "c6348e51-6b40-48ba-b291-5479360d6f43"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        176,
+        -944
+      ],
+      "id": "b50c8561-acbe-4411-b0b2-1e71ddbf1900",
+      "name": "No Operation, do nothing2"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        -720,
+        -912
+      ],
+      "id": "073ca3d5-cf60-450d-b697-a3522e55026c",
+      "name": "No Operation, do nothing3"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LOOKUP DATABASE": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "FIRST MESSAGE",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FIRST MESSAGE": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2pm Weds & Fri": {
+      "main": [
+        [
+          {
+            "node": "LOOKUP DATABASE",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields3": {
+      "main": [
+        [
+          {
+            "node": "Create a record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Loop Over Items2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a record": {
+      "main": [
+        [
+          {
+            "node": "4 SECS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "4 SECS": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items1": {
+      "main": [
+        [
+          {
+            "node": "No Operation, do nothing1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "FIRST MESSAGE1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FIRST MESSAGE1": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields12",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields12": {
+      "main": [
+        [
+          {
+            "node": "Create a record1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a record1": {
+      "main": [
+        [
+          {
+            "node": "4 SECS1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "4 SECS1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items2": {
+      "main": [
+        [
+          {
+            "node": "No Operation, do nothing2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Operation, do nothing3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields13": {
+      "main": [
+        [
+          {
+            "node": "Create a record2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a record2": {
+      "main": [
+        [
+          {
+            "node": "4 SECS2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "4 SECS2": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "No Operation, do nothing3": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields13",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "versionId": "fac047ed-663d-47ef-a425-00d2df532656",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "d8fdd553944daf90e657a8d215626dacbc5b38846f2ede78496bd58d4dd106a8"
+  },
+  "id": "8cS4gdN4tvUrBfH2",
+  "tags": []
+}

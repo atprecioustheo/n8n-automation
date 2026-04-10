@@ -1,0 +1,885 @@
+{
+  "name": "Lead Qualification",
+  "nodes": [
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json['Monthly Income Range'] }}",
+                    "rightValue": "$0 - $999",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    },
+                    "id": "b5bcfc58-83ce-4a75-8944-6446f9dc869a"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Low Income Earner"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "ed90f42e-2d69-40a4-9c14-f8d7f3c63743",
+                    "leftValue": "={{ $json['Monthly Income Range'] }}",
+                    "rightValue": "$1,000 - $4,999",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Mid Income Earner"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "eaacb9fe-9b45-4244-a4e6-f6700d1b45f0",
+                    "leftValue": "={{ $json['Monthly Income Range'] }}",
+                    "rightValue": "$5,000 - $50,000",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "High Income Earner"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        128,
+        -48
+      ],
+      "id": "d98bf13e-ea50-4e6a-83e7-64c35359337f",
+      "name": "Qualification"
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "appJPkr4vmBPK035j",
+          "mode": "list",
+          "cachedResultName": "HEALTH SALES ASSIGNMENT",
+          "cachedResultUrl": "https://airtable.com/appJPkr4vmBPK035j"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbl9BRjKoRDFoDig4",
+          "mode": "list",
+          "cachedResultName": "My Staffs",
+          "cachedResultUrl": "https://airtable.com/appJPkr4vmBPK035j/tbl9BRjKoRDFoDig4"
+        },
+        "filterByFormula": "=={{`{Monthly Income Range} = \"${$json['MONTHLY INCOME']}\"`}}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -48,
+        -32
+      ],
+      "id": "c6ed36dd-9ee5-4bc7-b19a-5fa483a50a29",
+      "name": "My Staffs",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "tVk3NR4wsNuRJXOI",
+          "name": "Airtable Personal Access Token account 4"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "formTitle": "SIgn Up Form",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "NAME",
+              "placeholder": "Input your name ",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "EMAIL",
+              "fieldType": "email",
+              "placeholder": "example@gmail.com",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "SERVICE REQUIRED",
+              "placeholder": "What do you seek attention on?",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "MONTHLY INCOME",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "$0 - $999"
+                  },
+                  {
+                    "option": "$1,000 - $4,999"
+                  },
+                  {
+                    "option": "$5,000 - $50,000"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "PREFERRED CONTACT TIME",
+              "placeholder": "What time can we reach out to you?",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.3,
+      "position": [
+        -224,
+        -32
+      ],
+      "id": "72779818-eac2-4942-b28f-9e44fcc8ae50",
+      "name": "Submit Form",
+      "webhookId": "4ad6357e-332b-4dc8-825d-5824c097b367"
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "appJPkr4vmBPK035j",
+          "mode": "list",
+          "cachedResultName": "HEALTH SALES ASSIGNMENT",
+          "cachedResultUrl": "https://airtable.com/appJPkr4vmBPK035j"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblZssRTpwdoyl76E",
+          "mode": "list",
+          "cachedResultName": "Customers",
+          "cachedResultUrl": "https://airtable.com/appJPkr4vmBPK035j/tblZssRTpwdoyl76E"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ $('Submit Form').item.json.NAME }}",
+            "Email": "={{ $('Submit Form').item.json.EMAIL }}",
+            "Service Required": "={{ $('Submit Form').item.json['SERVICE REQUIRED'] }}",
+            "Contact Time": "={{ $('Submit Form').item.json['PREFERRED CONTACT TIME'] }}",
+            "Monthly Revenue": "$0 - $999",
+            "Assigned Staff": "={{ $('My Staffs').item.json.Attendant }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Service Required",
+              "displayName": "Service Required",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Monthly Revenue",
+              "displayName": "Monthly Revenue",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "$0 - $999",
+                  "value": "$0 - $999"
+                },
+                {
+                  "name": "$1,000 - $4,999",
+                  "value": "$1,000 - $4,999"
+                },
+                {
+                  "name": "$5,000 - $50,000",
+                  "value": "$5,000 - $50,000"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Contact Time",
+              "displayName": "Contact Time",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Created",
+              "displayName": "Created",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Assigned Staff",
+              "displayName": "Assigned Staff",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Theo",
+                  "value": "Theo"
+                },
+                {
+                  "name": "Rose",
+                  "value": "Rose"
+                },
+                {
+                  "name": "Jimmy",
+                  "value": "Jimmy"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        352,
+        -176
+      ],
+      "id": "66e227f1-2718-464f-8caf-2c3ec16ff38f",
+      "name": "Create a record",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "tVk3NR4wsNuRJXOI",
+          "name": "Airtable Personal Access Token account 4"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "numberInputs": 3
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        576,
+        -48
+      ],
+      "id": "35ec38e0-4fa3-4ec5-b930-c91e8e78c07f",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "appJPkr4vmBPK035j",
+          "mode": "list",
+          "cachedResultName": "HEALTH SALES ASSIGNMENT",
+          "cachedResultUrl": "https://airtable.com/appJPkr4vmBPK035j"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblZssRTpwdoyl76E",
+          "mode": "list",
+          "cachedResultName": "Customers",
+          "cachedResultUrl": "https://airtable.com/appJPkr4vmBPK035j/tblZssRTpwdoyl76E"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ $('Submit Form').item.json.NAME }}",
+            "Email": "={{ $('Submit Form').item.json.EMAIL }}",
+            "Service Required": "={{ $('Submit Form').item.json['SERVICE REQUIRED'] }}",
+            "Contact Time": "={{ $('Submit Form').item.json['PREFERRED CONTACT TIME'] }}",
+            "Monthly Revenue": "$1,000 - $4,999",
+            "Assigned Staff": "={{ $('My Staffs').item.json.Attendant }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Service Required",
+              "displayName": "Service Required",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Monthly Income",
+              "displayName": "Monthly Income",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Monthly Revenue",
+              "displayName": "Monthly Revenue",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "$0 - $999",
+                  "value": "$0 - $999"
+                },
+                {
+                  "name": "$1,000 - $4,999",
+                  "value": "$1,000 - $4,999"
+                },
+                {
+                  "name": "$5,000 - $50,000",
+                  "value": "$5,000 - $50,000"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Contact Time",
+              "displayName": "Contact Time",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Created",
+              "displayName": "Created",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Assigned Staff",
+              "displayName": "Assigned Staff",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Thom",
+                  "value": "Thom"
+                },
+                {
+                  "name": "Rose",
+                  "value": "Rose"
+                },
+                {
+                  "name": "Jimmy",
+                  "value": "Jimmy"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        352,
+        -32
+      ],
+      "id": "79894d9b-891d-441c-8f8a-7f702e74d3b5",
+      "name": "Create a record1",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "tVk3NR4wsNuRJXOI",
+          "name": "Airtable Personal Access Token account 4"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "appJPkr4vmBPK035j",
+          "mode": "list",
+          "cachedResultName": "HEALTH SALES ASSIGNMENT",
+          "cachedResultUrl": "https://airtable.com/appJPkr4vmBPK035j"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblZssRTpwdoyl76E",
+          "mode": "list",
+          "cachedResultName": "Customers",
+          "cachedResultUrl": "https://airtable.com/appJPkr4vmBPK035j/tblZssRTpwdoyl76E"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ $('Submit Form').item.json.NAME }}",
+            "Email": "={{ $('Submit Form').item.json.EMAIL }}",
+            "Service Required": "={{ $('Submit Form').item.json['SERVICE REQUIRED'] }}",
+            "Contact Time": "={{ $('Submit Form').item.json['PREFERRED CONTACT TIME'] }}",
+            "Monthly Revenue": "$5,000 - $50,000",
+            "Assigned Staff": "={{ $json.Attendant }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Service Required",
+              "displayName": "Service Required",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Monthly Income",
+              "displayName": "Monthly Income",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Monthly Revenue",
+              "displayName": "Monthly Revenue",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "$0 - $999",
+                  "value": "$0 - $999"
+                },
+                {
+                  "name": "$1,000 - $4,999",
+                  "value": "$1,000 - $4,999"
+                },
+                {
+                  "name": "$5,000 - $50,000",
+                  "value": "$5,000 - $50,000"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Contact Time",
+              "displayName": "Contact Time",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Created",
+              "displayName": "Created",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Assigned Staff",
+              "displayName": "Assigned Staff",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Thom",
+                  "value": "Thom"
+                },
+                {
+                  "name": "Rose",
+                  "value": "Rose"
+                },
+                {
+                  "name": "Jimmy",
+                  "value": "Jimmy"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        352,
+        128
+      ],
+      "id": "fcd2c79b-f657-4658-8d13-eeb2858d7868",
+      "name": "Create a record2",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "tVk3NR4wsNuRJXOI",
+          "name": "Airtable Personal Access Token account 4"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Submit Form').item.json.EMAIL }}",
+        "subject": "=Hello {{ $('Submit Form').item.json.NAME }} We’ve received your request",
+        "message": "=<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>We’ve received your request</title>\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n</head>\n<body style=\"margin:0; padding:0; background-color:#f4f6f8; font-family: Arial, Helvetica, sans-serif;\">\n\n  <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background-color:#f4f6f8; padding:20px;\">\n    <tr>\n      <td align=\"center\">\n        <table width=\"600\" cellpadding=\"0\" cellspacing=\"0\" style=\"background-color:#ffffff; border-radius:6px; overflow:hidden;\">\n\n          <!-- Header -->\n          <tr>\n            <td style=\"background-color:#0f766e; padding:20px; text-align:center;\">\n              <h1 style=\"color:#ffffff; margin:0; font-size:22px;\">\n                \n              </h1>\n            </td>\n          </tr>\n\n          <!-- Body -->\n          <tr>\n            <td style=\"padding:30px; color:#1f2937; font-size:15px; line-height:1.6;\">\n              <p>Dear <strong> {{ $('Submit Form').item.json.NAME }} </strong>,</p>\n\n              <p>\n                Thank you for reaching out to us.  \n                We’ve successfully received your request for\n                <strong> {{ $('Submit Form').item.json['SERVICE REQUIRED'] }} </strong>, and our team is currently reviewing your information.\n              </p>\n\n              <h3 style=\"margin-top:25px; color:#0f766e;\">What happens next?</h3>\n              <ul style=\"padding-left:18px;\">\n                <li>One of our care representatives will contact you shortly</li>\n                <li>We’ll discuss your needs in more detail</li>\n                <li>We’ll guide you through the next steps</li>\n              </ul>\n\n              <p>\n                Our goal is to ensure you receive the right care, at the right time,\n                with clarity and confidence.\n              </p>\n\n              <p>\n                If your request is urgent, please reply to this email or contact us directly.\n              </p>\n\n              <p style=\"margin-top:30px;\">\n                Thank you for trusting us with your care.\n              </p>\n\n              <p>\n                Warm regards,<br>\n                \n                Patient Care Team<br>\n              </p>\n            </td>\n          </tr>\n\n          <!-- Footer -->\n          <tr>\n            <td style=\"background-color:#f9fafb; padding:15px; text-align:center; font-size:12px; color:#6b7280;\">\n              © 2025. All rights reserved.\n            </td>\n          </tr>\n\n        </table>\n      </td>\n    </tr>\n  </table>\n\n</body>\n</html>\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        768,
+        -32
+      ],
+      "id": "0083a9a8-b9c6-48b4-ba67-bf3a88222012",
+      "name": "Message Patients",
+      "webhookId": "24acf166-a519-480c-8c20-3b34088a1331",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "7ul1hadVPyMJdkIl",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C093B043U3H",
+          "mode": "list",
+          "cachedResultName": "finance"
+        },
+        "text": "=💡 New Patient Lead Received\n\n👤 Name: {{ $('Submit Form').item.json.NAME }}\n🩺 Service Requested: {{ $('Submit Form').item.json['SERVICE REQUIRED'] }}\n💰 Income Category: {{ $('Merge').item.json.fields['Monthly Revenue'] }}\n👩‍⚕️ Assigned To: {{ $('My Staffs').item.json.Attendant }}\n\n⏱ Please follow up as soon as possible to ensure timely patient care.\n",
+        "otherOptions": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        976,
+        -32
+      ],
+      "id": "28190e51-4acb-446d-8d47-87f7a6fbd8c4",
+      "name": "Message the team",
+      "webhookId": "a325fff3-5200-4a4f-b2a3-a3e625694c34",
+      "credentials": {
+        "slackApi": {
+          "id": "xZwYKLX8SI9kUvyd",
+          "name": "Slack account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "Client Qualification Node based on Monthly \nIncome",
+        "height": 512,
+        "width": 624
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        96,
+        -224
+      ],
+      "typeVersion": 1,
+      "id": "20a7d931-b8e5-4635-b7f9-df7be5f50548",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "Assign Staffs Automatically\n",
+        "height": 512,
+        "width": 150,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -64,
+        -224
+      ],
+      "typeVersion": 1,
+      "id": "d0808d53-ff0f-49d6-9b6d-2dbb58b96f43",
+      "name": "Sticky Note1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Qualification": {
+      "main": [
+        [
+          {
+            "node": "Create a record",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create a record1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create a record2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "My Staffs": {
+      "main": [
+        [
+          {
+            "node": "Qualification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Submit Form": {
+      "main": [
+        [
+          {
+            "node": "My Staffs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a record": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Message Patients",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a record1": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Create a record2": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Message Patients": {
+      "main": [
+        [
+          {
+            "node": "Message the team",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "59d7c794-540e-461b-87b1-335d430e0a74",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "503253e416d119463101bff7bc2079b8147d8627bf103118fb0057fa60ff93ef"
+  },
+  "id": "1p7WYsI41WWUjhb9",
+  "tags": []
+}
